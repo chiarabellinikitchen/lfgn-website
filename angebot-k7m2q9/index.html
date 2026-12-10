@@ -126,6 +126,24 @@ footer.site a:hover { color: var(--fg); }
 .timeline li.incl-time { color: #b0aea8; }
 .timeline li.incl-time span { color: #b0aea8; font-style: italic; }
 @media (max-width: 520px) { .timeline li { grid-template-columns: 6.6rem 1fr; gap: 1rem; } .timeline time { font-size: 1.05rem; } }
+.pay { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
+.pay > div { display: grid; gap: .5rem; align-content: start; padding: 1.8rem; background: var(--surface); }
+.pay b { font: 500 clamp(2.2rem, 4vw, 3rem)/1 var(--display); letter-spacing: -.03em; font-variant-numeric: lining-nums; }
+.pay p { color: var(--muted); font-size: .95rem; }
+@media (max-width: 760px) { .pay { grid-template-columns: 1fr; } }
+.faq { margin-top: clamp(3rem, 6vw, 4.5rem); }
+.faq h3 { margin-bottom: 1.2rem; }
+.faq details { border-top: 1px solid var(--line); }
+.faq details:last-child { border-bottom: 1px solid var(--line); }
+.faq summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 1rem; padding: 1.2rem 0; font: 500 1.15rem/1.35 var(--display); letter-spacing: -.015em; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; font: 300 1.5rem/1 var(--sans); color: var(--muted); transition: transform .2s; }
+.faq details[open] summary::after { transform: rotate(45deg); }
+.faq details p { color: var(--muted); padding: 0 0 1.4rem; }
+.steps.six { grid-template-columns: repeat(3, 1fr); gap: 2.5rem 2rem; }
+@media (max-width: 860px) { .steps.six { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 520px) { .steps.six { grid-template-columns: 1fr; } }
+@media print { .faq details > p { display: block; } }
 @media print { .intro::before, .nav .btn, .cta { display: none; } section { padding-block: 2rem; } }
 </style>
 </head>
@@ -234,15 +252,40 @@ footer.site a:hover { color: var(--fg); }
   <section id="weiter" class="soft">
     <div class="wrap">
       <div class="sec-head">
-        <span class="eyebrow">So geht's weiter</span>
-        <h2>In vier Schritten <em>zu eurem Abend</em></h2>
+        <span class="eyebrow">Ablauf der Buchung</span>
+        <h2>So läuft <em>eure Buchung</em> ab</h2>
       </div>
-      <ol class="steps">
-        <li><h3>Beratungsgespräch</h3><p>Wir lernen uns kennen und sprechen über eure Wünsche und euren Ablauf.</p></li>
-        <li><h3>Buchung</h3><p>Ihr bekommt ein verbindliches Angebot, und euer Datum ist fest für euch reserviert.</p></li>
-        <li><h3>Final Call</h3><p>Kurz vor dem großen Tag gehen wir Ablauf, Musikwünsche und No-Gos noch einmal durch.</p></li>
-        <li><h3>Euer Abend</h3><p>Ich bin rechtzeitig vor Ort, baue auf und sorge für die passende Stimmung.</p></li>
+      <ol class="steps six">
+        <li><h3>Beratungsgespräch</h3><p>Wir lernen uns kennen, am Telefon, per Video oder persönlich. Bei Hochzeiten nehme ich mir dafür besonders gern Zeit.</p></li>
+        <li><h3>Buchung</h3><p>Mit der Anzahlung von 30 % ist euer Datum fest für euch reserviert.</p></li>
+        <li><h3>Technik-Check</h3><p>Wir klären früh, was eure Location braucht, damit Sound und Licht perfekt passen.</p></li>
+        <li><h3>Final Call</h3><p>Etwa eine Woche vorher gehen wir Ablauf, Musikwünsche und No-Gos noch einmal durch.</p></li>
+        <li><h3>Euer Abend</h3><p>Ich bin rechtzeitig vor Ort, baue auf und reagiere flexibel auf spontane Wünsche.</p></li>
+        <li><h3>Danach</h3><p>Ich freue mich über euer Feedback. So wird jeder Abend noch ein bisschen besser.</p></li>
       </ol>
+    </div>
+  </section>
+
+  <section id="buchung">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Buchung &amp; Zahlung</span>
+        <h2>Einfach <em>und fair geregelt</em></h2>
+      </div>
+      <div class="pay">
+        <div><span class="eyebrow">Zur Reservierung</span><b>30 %</b><p>Anzahlung, damit euer Datum verbindlich für euch reserviert ist. Beim All-in-Paket 690 €.</p></div>
+        <div><span class="eyebrow">Am Tag eurer Feier</span><b>70 %</b><p>Restzahlung am Tag der Veranstaltung. Beim All-in-Paket 1.610 €.</p></div>
+        <div><span class="eyebrow">Verlängerung</span><b>150 €</b><p>Pro weiterer Stunde, ganz spontan am Abend möglich.</p></div>
+      </div>
+
+      <div class="faq">
+        <h3>Häufige Fragen</h3>
+        <details><summary>Wann ist unser Datum fest reserviert?</summary><p>Sobald die Anzahlung von 30 % bei mir eingegangen ist. Bis dahin kann ich euer Datum leider nicht blocken.</p></details>
+        <details><summary>Wie lauten deine Stornierungsbedingungen?</summary><p>Natürlich könnt ihr euren Termin auch stornieren, bitte schriftlich, zum Beispiel per E-Mail. Bei einer Stornierung weniger als 30 Tage vor eurer Feier werden 50 % der vereinbarten Gage fällig. In besonderen Ausnahmefällen finden wir gemeinsam eine faire Lösung.</p></details>
+        <details><summary>Was passiert, wenn du krank wirst?</summary><p>Sollte ich wirklich einmal ausfallen, setze ich alles daran, dass euer Abend trotzdem stattfindet: Über mein Netzwerk an professionellen DJ-Kollegen sorge ich für passenden Ersatz und gebe Ablauf und Musikwünsche vollständig weiter. Mehr dazu erzähle ich euch gern im Beratungsgespräch.</p></details>
+        <details><summary>Können wir den Abend spontan verlängern?</summary><p>Ja. Sagt mir am Abend einfach Bescheid, jede weitere Stunde kostet 150 €.</p></details>
+        <details><summary>Können wir Musikwünsche mitgeben?</summary><p>Unbedingt. Im Beratungsgespräch und beim Final Call sprechen wir über eure Lieblingssongs, besondere Momente und No-Gos. Wünsche eurer Gäste nehme ich am Abend auch gern entgegen.</p></details>
+      </div>
     </div>
   </section>
 
