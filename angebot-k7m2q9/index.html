@@ -140,6 +140,9 @@ footer.site a:hover { color: var(--fg); }
 .faq summary::after { content: "+"; font: 300 1.5rem/1 var(--sans); color: var(--muted); transition: transform .2s; }
 .faq details[open] summary::after { transform: rotate(45deg); }
 .faq details p { color: var(--muted); padding: 0 0 1.4rem; }
+.steps.six { grid-template-columns: repeat(3, 1fr); gap: 2.5rem 2rem; }
+@media (max-width: 860px) { .steps.six { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 520px) { .steps.six { grid-template-columns: 1fr; } }
 @media print { .faq details > p { display: block; } }
 @media print { .intro::before, .nav .btn, .cta { display: none; } section { padding-block: 2rem; } }
 </style>
@@ -249,14 +252,16 @@ footer.site a:hover { color: var(--fg); }
   <section id="weiter" class="soft">
     <div class="wrap">
       <div class="sec-head">
-        <span class="eyebrow">So geht's weiter</span>
-        <h2>In vier Schritten <em>zu eurem Abend</em></h2>
+        <span class="eyebrow">Ablauf der Buchung</span>
+        <h2>So läuft <em>eure Buchung</em> ab</h2>
       </div>
-      <ol class="steps">
-        <li><h3>Beratungsgespräch</h3><p>Wir lernen uns kennen und sprechen über eure Wünsche und euren Ablauf.</p></li>
-        <li><h3>Buchung</h3><p>Ihr bekommt ein verbindliches Angebot, und euer Datum ist fest für euch reserviert.</p></li>
-        <li><h3>Final Call</h3><p>Kurz vor dem großen Tag gehen wir Ablauf, Musikwünsche und No-Gos noch einmal durch.</p></li>
-        <li><h3>Euer Abend</h3><p>Ich bin rechtzeitig vor Ort, baue auf und sorge für die passende Stimmung.</p></li>
+      <ol class="steps six">
+        <li><h3>Beratungsgespräch</h3><p>Wir lernen uns kennen, am Telefon, per Video oder persönlich. Bei Hochzeiten nehme ich mir dafür besonders gern Zeit.</p></li>
+        <li><h3>Buchung</h3><p>Mit der Anzahlung von 30 % ist euer Datum fest für euch reserviert.</p></li>
+        <li><h3>Technik-Check</h3><p>Wir klären früh, was eure Location braucht, damit Sound und Licht perfekt passen.</p></li>
+        <li><h3>Final Call</h3><p>Etwa eine Woche vorher gehen wir Ablauf, Musikwünsche und No-Gos noch einmal durch.</p></li>
+        <li><h3>Euer Abend</h3><p>Ich bin rechtzeitig vor Ort, baue auf und reagiere flexibel auf spontane Wünsche.</p></li>
+        <li><h3>Danach</h3><p>Ich freue mich über euer Feedback. So wird jeder Abend noch ein bisschen besser.</p></li>
       </ol>
     </div>
   </section>
@@ -280,7 +285,6 @@ footer.site a:hover { color: var(--fg); }
         <details><summary>Was passiert, wenn du krank wirst?</summary><p>Sollte ich wirklich einmal ausfallen, setze ich alles daran, dass euer Abend trotzdem stattfindet: Über mein Netzwerk an professionellen DJ-Kollegen sorge ich für passenden Ersatz und gebe Ablauf und Musikwünsche vollständig weiter. Mehr dazu erzähle ich euch gern im Beratungsgespräch.</p></details>
         <details><summary>Können wir den Abend spontan verlängern?</summary><p>Ja. Sagt mir am Abend einfach Bescheid, jede weitere Stunde kostet 150 €.</p></details>
         <details><summary>Können wir Musikwünsche mitgeben?</summary><p>Unbedingt. Im Beratungsgespräch und beim Final Call sprechen wir über eure Lieblingssongs, besondere Momente und No-Gos. Wünsche eurer Gäste nehme ich am Abend auch gern entgegen.</p></details>
-        <details><summary>Gibt es einen Vertrag?</summary><p>Ja. Nach dem Beratungsgespräch bekommt ihr ein schriftliches Angebot mit allen Details. Mit eurer Bestätigung und der Anzahlung ist die Buchung verbindlich.</p></details>
       </div>
     </div>
   </section>
