@@ -51,9 +51,21 @@ header.nav { border-bottom: 1px solid var(--line); }
 .btn.ghost:hover { border-color: var(--fg); }
 .nav .btn { padding: .7rem 1.1rem; font-size: .7rem; white-space: nowrap; }
 
-.intro { padding-block: clamp(4rem, 10vw, 8rem); border-top: 0; position: relative; overflow: hidden; }
-.intro::before { content: ""; position: absolute; inset: 0; background: url(../img/laser.jpg) center 40% / cover; opacity: .28; filter: grayscale(1); }
-.intro .wrap { position: relative; display: grid; gap: 1.4rem; }
+.intro { padding: 0; border-top: 0; position: relative; overflow: hidden; height: min(78svh, 46rem); min-height: 28rem; display: flex; align-items: flex-end; color: #fff; }
+.intro > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 62% 28%; }
+.intro::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgb(0 0 0 / .62) 0%, rgb(0 0 0 / .15) 50%, transparent 75%), linear-gradient(to right, rgb(0 0 0 / .35), transparent 60%); }
+.intro .wrap { position: relative; z-index: 1; display: grid; gap: 1.2rem; width: 100%; padding-bottom: clamp(2.2rem, 6vh, 4rem); }
+.intro .eyebrow, .intro .lead, .intro .accent { color: #fff; }
+.intro h1 { text-shadow: 0 2px 30px rgb(0 0 0 / .25); }
+@media (max-width: 760px) { .intro > img { object-position: 38% 30%; } }
+.soft { background: var(--surface); border-top: 0; }
+.band { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: .6rem; height: clamp(16rem, 34vw, 30rem); }
+.band img { width: 100%; height: 100%; object-fit: cover; display: block; }
+@media (max-width: 760px) { .band { grid-template-columns: 1fr 1fr; height: auto; } .band img { aspect-ratio: 4/5; } .band img:first-child { grid-column: 1 / -1; aspect-ratio: 3/2; } }
+.split { display: grid; grid-template-columns: 1.4fr 1fr; gap: clamp(2rem, 6vw, 5rem); align-items: start; }
+.split figure { margin: 0; position: sticky; top: 2rem; }
+.split figure img { width: 100%; aspect-ratio: 4/5; object-fit: cover; display: block; }
+@media (max-width: 860px) { .split { grid-template-columns: 1fr; } .split figure { position: static; } .split figure img { aspect-ratio: 3/2; } }
 .intro h1 { font-size: clamp(2.6rem, 7.5vw, 6rem); line-height: 1; max-width: 13ch; }
 .intro h1 em { display: block; }
 
@@ -100,11 +112,11 @@ footer.site .wrap { display: flex; flex-wrap: wrap; gap: 1rem 2rem; justify-cont
 footer.site nav { display: flex; gap: 1.5rem; }
 footer.site a { text-decoration: none; }
 footer.site a:hover { color: var(--fg); }
-.pkg.one { grid-template-columns: 1fr 1.1fr; gap: 2rem clamp(2rem, 6vw, 5rem); align-items: center; }
+.pkg.one { border-color: var(--fg); grid-template-columns: 1fr 1.1fr; gap: 2rem clamp(2rem, 6vw, 5rem); align-items: center; }
 .pkg.one ul { margin: 0; padding: 0 0 0 clamp(0rem, 4vw, 3rem); border-top: 0; border-left: 1px solid color-mix(in srgb, currentColor 20%, transparent); gap: .8rem; }
 .pkg.one li { font-size: 1.02rem; }
 .pkg-main { display: grid; gap: 1.2rem; }
-@media (max-width: 760px) { .pkg.one { grid-template-columns: 1fr; } .pkg.one ul { border-left: 0; padding: 1.2rem 0 0; border-top: 1px solid color-mix(in srgb, currentColor 20%, transparent); } }
+@media (max-width: 760px) { .pkg.one { border-color: var(--fg); grid-template-columns: 1fr; } .pkg.one ul { border-left: 0; padding: 1.2rem 0 0; border-top: 1px solid color-mix(in srgb, currentColor 20%, transparent); } }
 .incl .eyebrow { color: var(--accent); }
 .timeline { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--fg); }
 .timeline li { display: grid; grid-template-columns: 8rem 1fr; gap: 1.5rem; align-items: baseline; padding: 1.1rem 0; border-bottom: 1px solid var(--line); }
@@ -122,12 +134,13 @@ footer.site a:hover { color: var(--fg); }
 <header class="nav">
   <div class="wrap">
     <a class="logo" href="https://lfgnmusic.com/" aria-label="LFGN Startseite"><img src="../logo-dark.png" alt="LFGN"></a>
-    <a class="btn" href="mailto:booking@lfgnmusic.com?subject=Buchungsanfrage%20LFGN">Datum anfragen</a>
+    <a class="btn" href="#kontakt">Kontakt</a>
   </div>
 </header>
 
 <main>
-  <section class="intro dark">
+  <section class="intro">
+    <img src="../img/rooftop-hero.jpg" alt="Christian legt auf einem Rooftop-Event auf" width="1752" height="1168">
     <div class="wrap">
       <span class="eyebrow">Preise &amp; Konditionen</span>
       <h1>Euer Abend, <em>eure Party.</em></h1>
@@ -142,7 +155,7 @@ footer.site a:hover { color: var(--fg); }
         <h2>Ein Paket, <em>alles drin</em></h2>
         <p class="lead">Ich bringe Musik, Sound und Licht mit. Ihr müsst euch um nichts kümmern.</p>
       </div>
-      <article class="pkg feat one">
+      <article class="pkg one">
         <div class="pkg-main">
           <span class="eyebrow">8 Stunden DJ inklusive Technik</span>
           <div class="price">2.300<small>€</small></div>
@@ -151,7 +164,7 @@ footer.site a:hover { color: var(--fg); }
         <ul>
           <li>8 Stunden Musik, individuell auf euch und eure Gäste abgestimmt</li>
           <li>Komplettes DJ-Setup mit Sound, Licht und Funkmikrofon</li>
-          <li>Kennenlern-Call vorab</li>
+          <li>Beratungsgespräch vorab</li>
           <li>Besprechungs-Call vor dem großen Tag</li>
           <li>Auf- und Abbau</li>
         </ul>
@@ -159,7 +172,9 @@ footer.site a:hover { color: var(--fg); }
     </div>
   </section>
 
-  <section id="technik" class="dark">
+  <div class="wrap band" aria-hidden="true"><img src="../img/rooftop-lachen.jpg" alt="" loading="lazy"><img src="../img/handsup.jpg" alt="" loading="lazy" style="object-position:50% 30%"><img src="../img/laser.jpg" alt="" loading="lazy"></div>
+
+  <section id="technik" class="soft" style="margin-top:clamp(4rem,9vw,7rem)">
     <div class="wrap">
       <div class="sec-head">
         <span class="eyebrow">Im Paket enthalten</span>
@@ -182,6 +197,7 @@ footer.site a:hover { color: var(--fg); }
         <h2>So kann <em>euer Tag</em> aussehen</h2>
         <p class="lead">Ein typischer Ablauf mit 8 Stunden Musik. Wir passen ihn gemeinsam an euren Tag an.</p>
       </div>
+      <div class="split">
       <ol class="timeline">
         <li class="incl-time"><time>17:00</time><div><b>Aufbau</b><span>inklusive, zählt nicht zur Spielzeit</span></div></li>
         <li><time>18:00</time><div><b>Start</b><span>Musik im Saal, eure Gäste kommen an und nehmen Platz</span></div></li>
@@ -192,6 +208,8 @@ footer.site a:hover { color: var(--fg); }
         <li><time>02:00</time><div><b>Ende</b></div></li>
         <li class="incl-time"><time>danach</time><div><b>Abbau</b><span>inklusive</span></div></li>
       </ol>
+      <figure><img src="../img/rooftop-schirm.jpg" alt="Christian am DJ-Pult" loading="lazy" style="object-position:65% 40%"></figure>
+      </div>
     </div>
   </section>
 
@@ -204,7 +222,7 @@ footer.site a:hover { color: var(--fg); }
       </div>
       <table class="table">
         <tbody>
-          <tr><th scope="row"><b>DJ bis 8 Stunden</b><span>inklusive Kennenlern-Call und Besprechungs-Call</span></th><td>1.800 €</td></tr>
+          <tr><th scope="row"><b>DJ bis 8 Stunden</b><span>inklusive Beratungsgespräch und Besprechungs-Call</span></th><td>1.800 €</td></tr>
           <tr><th scope="row"><b>Jede weitere Stunde</b><span>Verlängerung auch spontan am Abend möglich</span></th><td>150 €</td></tr>
         </tbody>
       </table>
@@ -215,15 +233,15 @@ footer.site a:hover { color: var(--fg); }
     </div>
   </section>
 
-  <section id="weiter" class="dark">
+  <section id="weiter" class="soft">
     <div class="wrap">
       <div class="sec-head">
         <span class="eyebrow">So geht's weiter</span>
         <h2>In vier Schritten <em>zu eurem Abend</em></h2>
       </div>
       <ol class="steps">
-        <li><h3>Anfrage</h3><p>Schreibt mir Datum, Ort, Anlass und ungefähre Gästezahl.</p></li>
-        <li><h3>Kennenlern-Call</h3><p>Wir lernen uns kennen und ich schicke euch ein verbindliches Angebot.</p></li>
+        <li><h3>Beratungsgespräch</h3><p>Wir lernen uns kennen und sprechen über eure Wünsche und euren Ablauf.</p></li>
+        <li><h3>Buchung</h3><p>Ihr bekommt ein verbindliches Angebot, und euer Datum ist fest für euch reserviert.</p></li>
         <li><h3>Besprechungs-Call</h3><p>Kurz vor dem großen Tag gehen wir Ablauf, Musikwünsche und No-Gos durch.</p></li>
         <li><h3>Euer Abend</h3><p>Ich bin rechtzeitig vor Ort, baue auf und sorge für die passende Stimmung.</p></li>
       </ol>
@@ -235,10 +253,10 @@ footer.site a:hover { color: var(--fg); }
     <div class="wrap contact">
       <div>
         <span class="eyebrow">Kontakt</span>
-        <h2 style="margin-top:1.1rem">Euer Datum <em>noch frei?</em></h2>
-        <p class="lead" style="margin-top:1.1rem">Ich freue mich auf eure Nachricht und melde mich innerhalb von 24 Stunden.</p>
+        <h2 style="margin-top:1.1rem">Let's <em>talk.</em></h2>
+        <p class="lead" style="margin-top:1.1rem">Fragen zum Angebot oder Lust auf ein Beratungsgespräch? Meldet euch einfach, ich freue mich auf euch.</p>
         <div class="cta">
-          <a class="btn" href="mailto:booking@lfgnmusic.com?subject=Buchungsanfrage%20LFGN">Per E-Mail anfragen</a>
+          <a class="btn" href="mailto:booking@lfgnmusic.com?subject=LFGN%20Angebot">E-Mail schreiben</a>
           <a class="btn ghost" href="https://wa.me/4917680139704" target="_blank" rel="noopener">WhatsApp</a>
         </div>
       </div>
