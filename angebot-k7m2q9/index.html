@@ -126,6 +126,21 @@ footer.site a:hover { color: var(--fg); }
 .timeline li.incl-time { color: #b0aea8; }
 .timeline li.incl-time span { color: #b0aea8; font-style: italic; }
 @media (max-width: 520px) { .timeline li { grid-template-columns: 6.6rem 1fr; gap: 1rem; } .timeline time { font-size: 1.05rem; } }
+.pay { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
+.pay > div { display: grid; gap: .5rem; align-content: start; padding: 1.8rem; background: var(--surface); }
+.pay b { font: 500 clamp(2.2rem, 4vw, 3rem)/1 var(--display); letter-spacing: -.03em; font-variant-numeric: lining-nums; }
+.pay p { color: var(--muted); font-size: .95rem; }
+@media (max-width: 760px) { .pay { grid-template-columns: 1fr; } }
+.faq { margin-top: clamp(3rem, 6vw, 4.5rem); }
+.faq h3 { margin-bottom: 1.2rem; }
+.faq details { border-top: 1px solid var(--line); }
+.faq details:last-child { border-bottom: 1px solid var(--line); }
+.faq summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 1rem; padding: 1.2rem 0; font: 500 1.15rem/1.35 var(--display); letter-spacing: -.015em; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; font: 300 1.5rem/1 var(--sans); color: var(--muted); transition: transform .2s; }
+.faq details[open] summary::after { transform: rotate(45deg); }
+.faq details p { color: var(--muted); padding: 0 0 1.4rem; }
+@media print { .faq details > p { display: block; } }
 @media print { .intro::before, .nav .btn, .cta { display: none; } section { padding-block: 2rem; } }
 </style>
 </head>
@@ -243,6 +258,30 @@ footer.site a:hover { color: var(--fg); }
         <li><h3>Final Call</h3><p>Kurz vor dem großen Tag gehen wir Ablauf, Musikwünsche und No-Gos noch einmal durch.</p></li>
         <li><h3>Euer Abend</h3><p>Ich bin rechtzeitig vor Ort, baue auf und sorge für die passende Stimmung.</p></li>
       </ol>
+    </div>
+  </section>
+
+  <section id="buchung">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Buchung &amp; Zahlung</span>
+        <h2>Einfach <em>und fair geregelt</em></h2>
+      </div>
+      <div class="pay">
+        <div><span class="eyebrow">Zur Reservierung</span><b>30 %</b><p>Anzahlung, damit euer Datum verbindlich für euch reserviert ist. Beim All-in-Paket 690 €.</p></div>
+        <div><span class="eyebrow">Am Tag eurer Feier</span><b>70 %</b><p>Restzahlung am Tag der Veranstaltung. Beim All-in-Paket 1.610 €.</p></div>
+        <div><span class="eyebrow">Verlängerung</span><b>150 €</b><p>Pro weiterer Stunde, ganz spontan am Abend möglich.</p></div>
+      </div>
+
+      <div class="faq">
+        <h3>Häufige Fragen</h3>
+        <details><summary>Wann ist unser Datum fest reserviert?</summary><p>Sobald die Anzahlung von 30 % bei mir eingegangen ist. Bis dahin kann ich euer Datum leider nicht blocken.</p></details>
+        <details><summary>Was passiert, wenn wir absagen müssen?</summary><p>Die Anzahlung bleibt als Reservierungsgebühr bei mir, da ich das Datum für euch freigehalten und andere Anfragen abgesagt habe. Die Restzahlung wird nicht fällig.</p></details>
+        <details><summary>Was passiert, wenn du krank wirst?</summary><p>Sollte ich wirklich einmal ausfallen, kümmere ich mich selbst um einen erfahrenen DJ aus meinem Netzwerk, der euren Abend übernimmt. Ablauf und Musikwünsche gebe ich vollständig weiter. Findet sich kein Ersatz, bekommt ihr eure Anzahlung komplett zurück.</p></details>
+        <details><summary>Können wir den Abend spontan verlängern?</summary><p>Ja. Sagt mir am Abend einfach Bescheid, jede weitere Stunde kostet 150 €.</p></details>
+        <details><summary>Können wir Musikwünsche mitgeben?</summary><p>Unbedingt. Im Beratungsgespräch und beim Final Call sprechen wir über eure Lieblingssongs, besondere Momente und No-Gos. Wünsche eurer Gäste nehme ich am Abend auch gern entgegen.</p></details>
+        <details><summary>Gibt es einen Vertrag?</summary><p>Ja. Nach dem Beratungsgespräch bekommt ihr ein schriftliches Angebot mit allen Details. Mit eurer Bestätigung und der Anzahlung ist die Buchung verbindlich.</p></details>
+      </div>
     </div>
   </section>
 
