@@ -390,7 +390,7 @@ footer.site nav { display: flex; gap: 1.5rem; }
       </div>
       <ol class="dates">
         <li class="date past"><span class="no">01</span><time datetime="2026-10-29">Thu 29 Oct 2026</time><div class="what"><b>Halloween Party</b><span>Corporate event · Hamburg</span></div><span class="pill">Played</span></li>
-        <li class="date"><span class="no">02</span><time datetime="2026-12-09">Wed 9 Dec 2026</time><div class="what"><b>Christmas Market Rooftop Edition</b><span>Corporate event @ Facelift · Hamburg</span></div><span class="pill open">Confirmed</span></li>
+        <li class="date past"><span class="no">02</span><time datetime="2026-12-09">Wed 9 Dec 2026</time><div class="what"><b>Christmas Market Rooftop Edition</b><span>Corporate event @ Facelift · Hamburg</span></div><span class="pill">Played</span></li>
         <li class="date"><span class="no">03</span><time datetime="2026-12-31">Thu 31 Dec 2026</time><div class="what"><b>New Year’s Eve</b><span>Hamburg</span></div><span class="pill open">Confirmed</span></li>
         <li class="date"><span class="no">04</span><time datetime="2027-09-09">Thu 9 Sep 2027</time><div class="what"><b>Wedding</b><span>Private · Tuscany, Italy</span></div><span class="pill open">Confirmed</span></li>
       </ol>
@@ -464,6 +464,23 @@ footer.site nav { display: flex; gap: 1.5rem; }
   </div>
 </footer>
 
+<script>
+// Vergangene Termine automatisch als "Gespielt" markieren (ab dem Tag nach dem Termin)
+(function () {
+  var d = new Date(), p = function (n) { return (n < 10 ? '0' : '') + n; };
+  var today = d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate());
+  var label = document.documentElement.lang === 'en' ? 'Played' : 'Gespielt';
+  document.querySelectorAll('.dates .date').forEach(function (li) {
+    var t = li.querySelector('time'), pill = li.querySelector('.pill');
+    if (!t || !pill || li.classList.contains('past')) return;
+    if (t.getAttribute('datetime') < today) {
+      li.classList.add('past');
+      pill.classList.remove('open', 'public');
+      pill.textContent = label;
+    }
+  });
+})();
+</script>
 <script>
 (function () {
   var w = document.getElementById('wave');
